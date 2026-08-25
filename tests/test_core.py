@@ -10,6 +10,7 @@ from astrbot_plugin_puzzlecat.main import (
     _help_detail_text,
     _help_text,
     _is_correct,
+    _parse_params,
     _parse_plog_target,
     _tool_puzzle_params,
     _tool_text_with_images,
@@ -154,6 +155,15 @@ class PuzzleCatCoreTests(unittest.TestCase):
         self.assertIn("登录请私聊", _help_text())
         self.assertIn("/pc help detail", _help_text())
         self.assertIn("/pc answer <答案>", _help_detail_text())
+        self.assertIn("/pc puzzles page=2 pageSize=20", _help_detail_text())
+        self.assertIn("/pc random tag=中文", _help_detail_text())
+
+    def test_puzzle_page_supports_number_shortcut_and_parameter(self):
+        self.assertEqual(_parse_params("2", {"sortBy": "featured_preferred"})["page"], 2)
+        self.assertEqual(
+            _parse_params("page=2 pageSize=20", {"sortBy": "featured_preferred"})["page"],
+            2,
+        )
 
 
 if __name__ == "__main__":

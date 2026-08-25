@@ -725,11 +725,39 @@ def _help_detail_text() -> str:
 列表命令支持 page、search、sortBy、pageSize 等前端参数；详情会返回正文、简介和图片。
 Plog 也接受完整的 puzzle.cat/plog/... 链接。
 
-【谜题筛选示例】
-/pc puzzles search="字谜" sortBy=rating_desc ratingMin=4 passRateMin=50 page=2
+【谜题列表、分页与筛选】
+参数写法为 key=value，等号两侧不要留空格；值中有空格时用英文双引号包裹。
+/pc puzzles
+默认获取第 1 页热门且未通过的题目。
+/pc puzzles 2
+简写：获取第 2 页。
+/pc puzzles page=2 pageSize=20
+推荐分页写法。page 从 1 开始，pageSize 可为 1-20，超出范围会自动限制。
+/pc puzzles 字谜
+不写 key 的文字会作为 search 关键词。
+/pc puzzles search="字谜 诗词" tag=中文 primaryLanguage=zh-CN
+按关键词、标签和主要语言筛选。
+/pc puzzles sortBy=rating_desc ratingMin=4 ratingMax=5 passRateMin=50
+按评分排序，并筛选评分 4-5、通过率至少 50% 的题目。
+/pc puzzles solved=solved solveCountMin=10 viewCountMax=1000
+查看已通过的题，且限定通过人数和浏览量范围；使用 solved=unsolved 可只看未通过题。
+/pc puzzles author="用户名" authorTierMin=2 dateAfter=2026-01-01 dateBefore=2026-12-31
+按作者、作者认证等级和日期范围筛选。前端未识别的参数会原样转发给 PuzzleCat。
+/pc random tag=中文 primaryLanguage=zh-CN
+按筛选条件随机抽一题；可使用与 /pc puzzles 相同的筛选参数。
+
 常用参数：search、sortBy、solved、tag、primaryLanguage、author、authorTierMin、
 ratingMin/Max、passRateMin/Max、solveCountMin/Max、viewCountMin/Max、
 dateAfter、dateBefore、dateFilterTz、page、pageSize。
+
+【内容列表示例】
+/pc hunts page=2 pageSize=10
+/pc activities search="线上" page=1
+/pc plogs sortBy=newest page=1
+Hunt、活动和 Plog 列表同样支持 page、pageSize、search、sortBy 等前端参数。
+/pc plog writeup/article
+/pc plog https://puzzle.cat/plog/writeup/article
+两种写法都可查看指定 Plog。
 
 【LLM 工具】
 支持工具调用的模型可只读地搜索与查看 PuzzleCat 内容；登录、退出、答题和个人资料仍需显式使用上述 /pc 指令。"""
