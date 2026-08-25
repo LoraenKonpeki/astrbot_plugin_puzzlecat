@@ -1,0 +1,5 @@
+name: astrbot_plugin_puzzlecat
+desc: PuzzleCat 谜题、Puzzlehunt、活动与用户资料查询助手
+version: v1.0.0
+author: Loraen_Konpeki
+repo: https://github.com/LoraenKonpeki/astrbot_plugin_puzzlecat
